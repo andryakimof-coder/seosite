@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Территория Видимости | Управление видимостью бизнеса в Яндексе</title>
+  <meta name="description" content="SEO-агентство с фокусом на рост позиций в Яндексе. Внутренняя и внешняя оптимизация, приоритизация запросов, контроль динамики и заявок.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Flat Design Palette */
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #C98B35;
+      --accent: #0EA5E9;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --container: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+    section { padding: 80px 0; position: relative; }
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+    h2 { font-size: 2.5rem; margin-bottom: 1rem; text-align: center; }
+    .subtitle { text-align: center; color: var(--text-muted); max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem; }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 1rem;
+      text-decoration: none; transition: var(--transition); cursor: pointer; border: none;
+    }
+    .btn-primary { background: rgb(201, 139, 53); color: #fff; box-shadow: 0 4px 12px rgb(201, 139, 53); }
+    .btn-primary:hover { background: rgb(201, 139, 53); transform: translateY(-2px); box-shadow: 0 6px 16px rgb(201, 139, 53); }
+    .btn-outline { background: transparent; border: 2px solid rgb(201, 139, 53); color: rgb(201, 139, 53); }
+    .btn-outline:hover { background: rgb(201, 139, 53); color: #fff; }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent; transition: var(--transition); padding: 16px 0;
+    }
+    header.scrolled { border-bottom-color: var(--border); box-shadow: var(--shadow-sm); padding: 12px 0; }
+    .nav-wrapper { display: flex; justify-content: space-between; align-items: center;  height: 60px;}
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.25rem;}
+    .logo svg { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: var(--transition); position: relative; }
+    .nav-links a:hover { color: rgb(201, 139, 53); }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: rgb(201, 139, 53); transition: var(--transition); }
+    .nav-links a:hover::after { width: 100%; }
+    .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; overflow: hidden; }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+    .hero p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 650px; }
+    .hero-buttons { gap: 16px; flex-wrap: wrap; }
+    .hero-bg { position: absolute; top: 0; right: 0; width: 60%; height: 100%; z-index: 1; pointer-events: none; }
+    .shape { position: absolute; border-radius: 50%; opacity: 0.6; filter: blur(60px); }
+    .shape-1 { width: 400px; height: 400px; background: var(--accent); top: 10%; right: 10%; animation: float 8s ease-in-out infinite; }
+    .shape-2 { width: 300px; height: 300px; background: var(--primary); bottom: 20%; right: 30%; animation: float 10s ease-in-out infinite reverse; }
+    .shape-3 { width: 200px; height: 200px; background: var(--success); top: 40%; right: 50%; animation: float 12s ease-in-out infinite 2s; }
+
+    /* Problems */
+    .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .problem-card { background: var(--surface); padding: 28px; border-radius: var(--radius); border: 1px solid var(--border); transition: var(--transition); }
+    .problem-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgb(201, 139, 53); }
+    .problem-icon { width: 48px; height: 48px; background: #FEE2E2; color: #EF4444; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
+    .problem-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .problem-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Methodology */
+    .method-steps { display: flex; justify-content: space-between; position: relative; margin-top: 40px; flex-wrap: wrap; gap: 20px; }
+    .method-steps::before { content: ''; position: absolute; top: 24px; left: 0; width: 100%; height: 2px; background: var(--border); z-index: 0; }
+    .step { flex: 1; min-width: 200px; text-align: center; position: relative; z-index: 1; }
+    .step-num { width: 48px; height: 48px; background: white; border: 2px solid rgb(201, 139, 53); color: rgb(201, 139, 53); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin: 0 auto 16px; transition: var(--transition); }
+    .step:hover .step-num { background: rgb(201, 139, 53); color: #fff; transform: scale(1.1); }
+    .step h4 { margin-bottom: 6px; }
+    .step p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Contours */
+    .contours-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .contour-box { background: var(--surface); padding: 32px; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+    .contour-box h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 1.3rem; }
+    .contour-box ul { list-style: none; }
+    .contour-box li { padding: 10px 0; border-bottom: 1px dashed var(--border); display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted); }
+    .contour-box li:last-child { border-bottom: none; }
+    .contour-box li::before { content: '✓'; color: var(--success); font-weight: bold; }
+
+    /* Cases */
+    .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .case-card { background: var(--surface); padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; transition: var(--transition); }
+    .case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .case-percent { font-size: 2.5rem; font-weight: 800; color: rgb(201, 139, 53); margin-bottom: 4px; }
+    .case-label { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; }
+    .case-title { font-weight: 600; margin-bottom: 6px; }
+    .case-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;}
+    .price-card { background: white; padding: 32px 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
+    .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .price-card.featured { border-color: rgb(201, 139, 53); box-shadow: 0 8px 30px rgba(37, 99, 235, 0.15); }
+    .price-card.featured::before { content: 'Популярный'; position: absolute; top: 25px; right: -30px; background: rgb(201, 139, 53); color: #fff; font-size: 0.75rem; padding: 4px 30px; transform: rotate(45deg); font-weight: 600; }
+    .price-name { font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+    .price-value { font-size: 2rem; font-weight: 800; color: var(--text); margin-bottom: 16px; }
+    .price-value span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+    .price-features { list-style: none; margin-bottom: 24px; text-align: left; }
+    .price-features li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: var(--text-muted); }
+    .price-features li:last-child { border-bottom: none; }
+    .price-free { background: #ECFDF5; border-color: var(--success); }
+    .price-free .price-value { color: var(--success); }
+
+    /* CTA Test */
+    .cta-test { background: #A6A09D; color: #fff; text-align: center; border-radius: var(--radius-lg); padding: 60px 20px; margin: 40px 0; }
+    .cta-test h2 { color: #fff; margin-bottom: 16px; }
+    .cta-test p { color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 24px; font-size: 1.1rem; }
+    .btn-white { background: #C98B35; color: white; }
+    .btn-white:hover { background: #F1F5F9; transform: translateY(-2px); }
+
+    /* Footer */
+    footer { background: #0F172A; color: #CBD5E1; padding: 60px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand h3 { color: #fff; margin-bottom: 12px; font-size: 1.3rem; }
+    .footer-brand p { font-size: 0.95rem; line-height: 1.6; opacity: 0.8; }
+    .footer-links h4 { color: #fff; margin-bottom: 16px; font-size: 1rem; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: #94A3B8; text-decoration: none; transition: var(--transition); }
+    .footer-links a:hover { color: #fff; padding-left: 4px; }
+    .footer-bottom { border-top: 1px solid #1E293B; padding-top: 20px; text-align: center; font-size: 0.9rem; opacity: 0.6; }
+
+    /* Animations */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      h2 { font-size: 2rem; }
+      .hero h1 { font-size: 2.8rem; }
+      .contours-wrapper { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--surface); flex-direction: column; padding: 20px; box-shadow: var(--shadow-md); border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: block; }
+      .hero { text-align: center; padding-top: 100px; }
+      .hero-content { margin: 0 auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-bg { width: 100%; opacity: 0.4; }
+      .method-steps::before { display: none; }
+      .method-steps { flex-direction: column; align-items: center; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      section { padding: 60px 0; }
+    }
+	.logo-container {
+  display: inline-block; /* Контейнер сжимается точно по размеру содержимого */
+  height: auto;          /* Высота подстраивается под логотип */
+  width: auto;           /* Ширина тоже подстраивается */
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  line-height: 0;        /* Убирает возможные вертикальные отступы у inline-контекста */
+}
+
+.logo {
+  display: block;        /* Убирает нижний отступ, характерный для inline-изображений */
+  width: 150px;         /* Фиксированный размер (замените на нужный, если 1254px велико) */
+  height: 150px;        /* Сохраняем пропорции 1:1 */
+  max-width: none;       /* Запрещаем адаптивное сжатие */
+  max-height: none;
+  object-fit: contain;   /* Страховка, если вдруг размеры будут изменены */
+}
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="container nav-wrapper">
+<div class="logo-container">
+  <img src="logo.svg" alt="Территория Видимости" class="logo">
+</div>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#problems">Проблемы</a></li>
+          <li><a href="#method">Метод</a></li>
+          <li><a href="#cases">Кейсы</a></li>
+          <li><a href="#pricing">Тарифы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-primary" onclick="document.getElementById('cta-test').scrollIntoView({behavior:'smooth'})">Бесплатный тест</button>
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <h1>Управление видимостью бизнеса в Яндексе</h1>
+        <p>SEO-продвижение по коммерческим запросам: рост позиций, целевой трафик и заявки. Работаем с сайтом как с поисковым активом бизнеса — усиливаем направления, которые могут приводить клиентов из Яндекса.</p>
+        <div class="hero-buttons">
+          <a href="#pricing" class="btn btn-primary">Выбрать тариф</a>
+          <a href="#method" class="btn btn-outline">Как это работает</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="container">
+      <h2 class="reveal">Почему SEO есть, но результата нет?</h2>
+      <p class="subtitle reveal">Частая ситуация: сайт продвигается, работы выполняются, отчёты есть, но бизнес не видит управляемого роста позиций, трафика и заявок.</p>
+      <div class="problems-grid">
+        <div class="problem-card reveal stagger-1">
+          <div class="problem-icon">📉</div>
+          <h3>Позиции растут не по тем запросам</h3>
+          <p>В отчётах есть движение, но ключевые услуги и коммерческие направления остаются без заметного роста.</p>
+        </div>
+        <div class="problem-card reveal stagger-2">
+          <div class="problem-icon">👥</div>
+          <h3>Трафик есть, заявок нет</h3>
+          <p>Сайт получает посещения, но не привлекает нужный спрос и не приводит целевых клиентов.</p>
+        </div>
+        <div class="problem-card reveal stagger-3">
+          <div class="problem-icon">🎯</div>
+          <h3>Нет приоритетов</h3>
+          <p>Работа ведётся по всему сайту сразу, без фокуса на направлениях, которые могут дать больший эффект.</p>
+        </div>
+        <div class="problem-card reveal stagger-4">
+          <div class="problem-icon">📊</div>
+          <h3>Отчёты без понятных выводов</h3>
+          <p>Много данных и выполненных задач, но нет ясной связи с ростом позиций, заявками и дальнейшими действиями.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" style="background: #fff;">
+    <div class="container">
+      <h2 class="reveal">Метод управления видимостью</h2>
+      <p class="subtitle reveal">SEO работает эффективнее, когда выстроено в понятную систему. Вы видите не разрозненные задачи, а последовательную цепочку роста: анализ, приоритеты, усиление и контроль результата.</p>
+      <div class="method-steps">
+        <div class="step reveal stagger-1">
+          <div class="step-num">1</div>
+          <h4>Анализ</h4>
+          <p>Изучаем текущие позиции, структуру сайта, поисковый спрос и конкурентов.</p>
+        </div>
+        <div class="step reveal stagger-2">
+          <div class="step-num">2</div>
+          <h4>Приоритеты</h4>
+          <p>Определяем коммерческие запросы, ключевые услуги и страницы с потенциалом роста.</p>
+        </div>
+        <div class="step reveal stagger-3">
+          <div class="step-num">3</div>
+          <h4>Усиление</h4>
+          <p>Дорабатываем внутренние и внешние факторы, которые влияют на видимость сайта в Яндексе.</p>
+        </div>
+        <div class="step reveal stagger-4">
+          <div class="step-num">4</div>
+          <h4>Контроль</h4>
+          <p>Отслеживаем динамику, фиксируем изменения и корректируем дальнейшие действия.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contours">
+    <div class="container">
+      <h2 class="reveal">Два типа оптимизации</h2>
+      <p class="subtitle reveal">Системный рост в Яндексе складывается из внутренней оптимизации сайта и внешнего усиления его авторитетности.</p>
+      <div class="contours-wrapper">
+        <div class="contour-box reveal stagger-1">
+          <h3>⚙️ Внутренняя оптимизация</h3>
+          <ul>
+            <li>Семантическое ядро и кластеризация запросов</li>
+            <li>Техническая SEO-база и индексация</li>
+            <li>Структура сайта и посадочные страницы</li>
+            <li>Метатеги, перелинковка и релевантность страниц</li>
+            <li>Коммерческие блоки и понятный путь к заявке</li>
+          </ul>
+        </div>
+        <div class="contour-box reveal stagger-2">
+          <h3>↗️ Внешняя оптимизация</h3>
+          <ul>
+            <li>Работа с внешними факторами ранжирования</li>
+            <li>Формирование ссылочной массы</li>
+            <li>Усиление региональной видимости</li>
+            <li>Контроль позиций в Яндексе</li>
+            <li>Анализ качества спроса</li>
+            <li>Усиление в конкурентной среде</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" style="background: #fff;">
+    <div class="container">
+      <h2 class="reveal">Доказательства результата</h2>
+      <p class="subtitle reveal">Примеры роста позиций в Яндексе по коммерческому семантическому ядру. В фокусе — не абстрактный трафик, а видимость сайта по запросам, которые могут приводить клиентов.</p>
+      <div class="cases-grid">
+        <div class="case-card reveal stagger-1">
+          <div class="case-percent" data-target="94">0%</div>
+          <div class="case-label">в ТОП-10</div>
+          <div class="case-title">Строительство домов</div>
+          <div class="case-meta">70 запросов | 30.06.25 — 27.02.26</div>
+        </div>
+        <div class="case-card reveal stagger-2">
+          <div class="case-percent" data-target="100">0%</div>
+          <div class="case-label">в ТОП-10</div>
+          <div class="case-title">Строительство бань</div>
+          <div class="case-meta">29 запросов | 16.03.26 — 23.03.26</div>
+        </div>
+        <div class="case-card reveal stagger-3">
+          <div class="case-percent" data-target="100">0%</div>
+          <div class="case-label">в ТОП-10</div>
+          <div class="case-title">Мойка автоцистерн</div>
+          <div class="case-meta">11 запросов | 17.03.26 — 23.03.26</div>
+        </div>
+        <div class="case-card reveal stagger-4">
+          <div class="case-percent" data-target="77">0%</div>
+          <div class="case-label">в ТОП-10</div>
+          <div class="case-title">Ландшафтный дизайн</div>
+          <div class="case-meta">273 запроса | 20.02.26 — 09.03.26</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2 class="reveal">Форматы работы и стоимость</h2>
+      <p class="subtitle reveal">Вы получаете не набор отчётов, а понятную систему усиления сайта в поиске: анализ, приоритеты, работа с запросами и контроль динамики.</p>
+      <div class="pricing-grid">
+        <div class="price-card price-free reveal stagger-1">
+          <div class="price-name">Тестовый период</div>
+          <div class="price-value">0 ₽</div>
+          <ul class="price-features">
+            <li>14 дней / до 50 запросов</li>
+            <li>Для сайтов в ТОП-30</li>
+            <li>Анализ точек роста</li>
+            <li>Контроль динамики по согласованным запросам</li>
+          </ul>
+          <a href="#contacts" class="btn btn-outline" style="width:100%">Запустить тест</a>
+        </div>
+        <div class="price-card reveal stagger-2">
+          <div class="price-name">Старт видимости</div>
+          <div class="price-value">35 000 ₽<span>/мес</span></div>
+          <ul class="price-features">
+            <li>Лёгкий вход в SEO-продвижение</li>
+            <li>Точечная работа по приоритетным запросам</li>
+            <li>Базовый контроль позиций</li>
+            <li>Рекомендации по усилению страниц</li>
+          </ul>
+          <a href="#contacts" class="btn btn-outline" style="width:100%">Выбрать тариф</a>
+        </div>
+        <div class="price-card featured reveal stagger-3">
+          <div class="price-name">Усиление позиций</div>
+          <div class="price-value">55 000 ₽<span>/мес</span></div>
+          <ul class="price-features">
+            <li>Работа с запросами, страницами и структурой</li>
+            <li>Внутренняя SEO-оптимизация</li>
+            <li>Контроль динамики по ключевым направлениям</li>
+            <li>Ежемесячные выводы и рекомендации</li>
+          </ul>
+          <a href="#contacts" class="btn btn-primary" style="width:100%">Выбрать тариф</a>
+        </div>
+        <div class="price-card reveal stagger-4">
+          <div class="price-name">Управление видимостью</div>
+          <div class="price-value">90 000 ₽<span>/мес</span></div>
+          <ul class="price-features">
+            <li>Системная работа с поисковой видимостью</li>
+            <li>Внутреннее и внешнее усиление сайта</li>
+            <li>Приоритизация направлений роста</li>
+            <li>Регулярный контроль позиций и заявок</li>
+          </ul>
+          <a href="#contacts" class="btn btn-outline" style="width:100%">Выбрать тариф</a>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:24px; color:var(--text-muted); font-size:0.9rem;" class="reveal">
+       <img style="width: 100%" src="banner.png">
+         <br> <br><center><div class="hero-buttons">
+           <a href="#pricing" class="btn btn-primary">Выбрать тариф</a>
+        </div>
+      </div></center>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="cta-test" class="cta-test reveal">
+      <h2>14 дней тестового периода бесплатно</h2>
+      <p>Разберём сайт, зафиксируем текущую видимость и покажем точки роста в Яндексе. Тест подходит сайтам, у которых уже есть позиции в ТОП-30 по целевым запросам.</p>
+      <a href="#contacts" class="btn btn-white">Оставить заявку на тест</a>
+    </div>
+  </div>
+  <footer id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Территория Видимости</h3>
+          <p>SEO-агентство с фокусом на рост позиций в Яндексе. Опыт в SEO и digital с 2010 года. Выстраиваем не разовые SEO-работы, а систему управления видимостью бизнеса в поиске.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="tel:+79190889905">+7 (919) 088-99-05</a></li>
+            <li><a href="mailto:info@territoria-vidimosti.ru">info@territoria-vidimosti.ru</a></li>
+            <li><a href="https://t.me/territoria_vidimosti" target="_blank">Telegram</a></li>
+            <li><a href="https://vk.ru/territoria_vidimosti" target="_blank">ВКонтакте</a></li>
+            <li><a href="https://dzen.ru/territoria_vidimosti" target="_blank">Я.Дзен</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="#problems">Проблемы</a></li>
+            <li><a href="#method">Методология</a></li>
+            <li><a href="#cases">Кейсы</a></li>
+            <li><a href="#pricing">Тарифы</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2010-2026 Территория Видимости. Все права защищены. Управление видимостью бизнеса в Яндексе.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      mobileToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        mobileToggle.textContent = '☰';
+      });
+    });
+
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Number Counter Animation for Cases
+    const counters = document.querySelectorAll('.case-percent');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = +el.getAttribute('data-target');
+          const duration = 1500;
+          const start = performance.now();
+          
+          const animate = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out quad
+            const ease = 1 - (1 - progress) * (1 - progress);
+            el.textContent = Math.floor(ease * target) + '%';
+            if (progress < 1) requestAnimationFrame(animate);
+          };
+          requestAnimationFrame(animate);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+  </script>
+</body>
+</html>
